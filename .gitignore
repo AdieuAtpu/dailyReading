@@ -1,0 +1,9 @@
+# Ignore large/source folders not intended for this repo
+/repos/
+/markdown/*
+/logs/*
+/pdf/*.pdf
+
+# Ignore local Python virtual environment and cache
+/.venv/
+/.cache/

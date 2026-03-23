@@ -1,0 +1,27 @@
+请按以下流程处理论文 PDF，并生成总结：
+
+1. 环境与依赖检查
+- 使用项目虚拟环境 .venv。
+- 确认 marker-pdf 可用。
+- 确认 PyTorch CUDA 可用（torch.cuda.is_available() = True）。
+
+2. 使用 Marker 转换 PDF 为 Markdown
+- 输入 PDF：{{PDF_PATH}}
+- 输出目录：markdown/marker_raw/{{PAPER_STEM}}/
+- 目标文件：markdown/marker_raw/{{PAPER_STEM}}/{{PAPER_STEM}}.md
+- 命令示例：
+	.\\.venv\\Scripts\\marker_single.exe "{{PDF_PATH}}" --output_format markdown --output_dir "markdown\\marker_raw"
+
+3. 基于 Marker 输出做总结（不要用 pdftotext）
+- 只读取 Marker 生成的 .md（必要时参考同目录图片和 _meta.json）。
+- 总结需包含：
+	- 主要贡献（contributions）
+	- 创新点（innovations）
+	- 实验设置（datasets/tasks/baselines/metrics）
+	- 实验结果（关键数字、结论）
+	- 训练细节（训练步数、batch size、损失函数、学习率策略、推理设置）
+	- 若有公式/图表，提炼关键公式与图表结论。
+
+4. 输出文件
+- 将总结写入：markdown/{{PAPER_STEM}}.md
+- 用中文，结构清晰，尽量保留关键数值。
